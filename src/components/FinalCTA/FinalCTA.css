@@ -1,0 +1,40 @@
+/* Final CTA section */
+.final-cta {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(198, 166, 106, 0.28), transparent 28%),
+    linear-gradient(135deg, #111111 0%, #1b1a17 56%, #2a2418 100%);
+  color: var(--color-white);
+  overflow: hidden;
+  padding: clamp(5rem, 10vw, 8rem) 0;
+  position: relative;
+}
+
+.final-cta-inner {
+  align-items: center;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.final-cta .eyebrow::before {
+  display: none;
+}
+
+.final-cta h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.7rem, 7vw, 6rem);
+  line-height: 1;
+  margin: 1rem auto 1.2rem;
+  max-width: 900px;
+}
+
+.final-cta p {
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 auto 2rem;
+  max-width: 650px;
+}
+
+.final-cta .button-primary {
+  background: linear-gradient(135deg, #c6a66a 0%, #ffffff 180%);
+  color: var(--color-black);
+}

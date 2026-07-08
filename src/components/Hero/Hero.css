@@ -1,0 +1,161 @@
+/* Hero section */
+.hero {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.62), transparent 48%),
+    radial-gradient(circle at 15% 10%, rgba(198, 166, 106, 0.2), transparent 28%),
+    radial-gradient(circle at 86% 20%, rgba(255, 255, 255, 0.96), transparent 28%),
+    linear-gradient(135deg, #f8f8f5 0%, #fbfaf7 48%, #eee8da 100%);
+  min-height: calc(100vh - 5rem);
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 3.5rem) 0;
+  position: relative;
+}
+
+.hero-shell {
+  align-items: center;
+  display: grid;
+  gap: clamp(2.4rem, 5.5vw, 5rem);
+  grid-template-columns: minmax(0, 1.06fr) minmax(22rem, 0.74fr);
+  margin: 0 auto;
+  min-height: calc(100vh - clamp(8rem, 12vw, 10rem));
+  position: relative;
+  width: min(calc(100% - 2rem), var(--container));
+  z-index: 1;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3rem, 6.2vw, 5.8rem);
+  font-weight: 800;
+  line-height: 1;
+  margin: 1.05rem 0 1.35rem;
+  max-width: 14.6ch;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 0.82rem;
+  max-width: 720px;
+}
+
+.hero-copy p {
+  font-size: clamp(0.98rem, 1.35vw, 1.04rem);
+  line-height: 1.78;
+}
+
+.hero-principle {
+  color: var(--color-black);
+  font-weight: 800;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.9rem;
+}
+
+.hero-visual {
+  position: relative;
+  bottom: 17%;
+}
+
+.hero-visual .photo-placeholder {
+  animation: imageFloat 6s var(--ease-premium) infinite;
+  min-height: min(66vh, 41rem);
+}
+
+.hero-image{
+  height: 106%;
+  width: 108%;
+  border-radius: var(--radius-medium);
+}
+
+.hero-credential {
+  align-items: flex-start;
+  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(229, 229, 229, 0.82);
+  border-radius: var(--radius-medium);
+  bottom: 2rem;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 0.35rem;
+  left: -2rem;
+  max-width: 18rem;
+  padding: 1.2rem;
+  position: absolute;
+}
+
+.hero-credential strong {
+  color: var(--color-black);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+}
+
+.hero-credential span {
+  color: var(--color-grey);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.hero-shape {
+  border: 1px solid rgba(198, 166, 106, 0.22);
+  border-radius: 999px;
+  position: absolute;
+}
+
+.hero-shape-one {
+  height: 13rem;
+  left: 47%;
+  top: 7%;
+  width: 13rem;
+}
+
+.hero-shape-two {
+  bottom: 7%;
+  height: 24rem;
+  right: -7rem;
+  width: 24rem;
+}
+
+@media (max-width: 980px) {
+  .hero-shell {
+    grid-template-columns: 1fr;
+    padding-top: 2rem;
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+  }
+
+  .hero-visual {
+    max-width: 34rem;
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: auto;
+    padding: 1.25rem 0 4rem;
+  }
+
+  .hero-shell {
+    width: min(calc(100% - 1.25rem), var(--container));
+  }
+
+  .hero h1 {
+    font-size: clamp(2.65rem, 14vw, 4.25rem);
+    max-width: 12.5ch;
+  }
+
+  .hero-actions {
+    display: grid;
+  }
+
+  .hero-credential {
+    left: 1rem;
+    right: 1rem;
+  }
+}

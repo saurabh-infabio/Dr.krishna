@@ -1,0 +1,76 @@
+/* Advisory practice section */
+.advisory {
+  background:
+    linear-gradient(180deg, #f8f8f5 0%, #ffffff 100%);
+}
+
+.advisory-header {
+  max-width: 920px;
+}
+
+.advisory-grid {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.advisory-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  display: flex;
+  flex-direction: column;
+  min-height: 31rem;
+  padding: 1.5rem;
+}
+
+.advisory-icon {
+  align-items: center;
+  background: var(--color-black);
+  border-radius: 999px;
+  color: var(--color-gold);
+  display: inline-flex;
+  height: 3.5rem;
+  justify-content: center;
+  width: 3.5rem;
+}
+
+.advisory-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  line-height: 1.13;
+  margin: 2.5rem 0 1rem;
+}
+
+.advisory-card p {
+  font-size: 0.98rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: auto 0 1.8rem;
+  padding-top: 2rem;
+}
+
+.tag-list span {
+  background: rgba(198, 166, 106, 0.1);
+  border: 1px solid rgba(198, 166, 106, 0.2);
+  border-radius: 999px;
+  color: var(--color-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.48rem 0.72rem;
+}
+
+@media (max-width: 980px) {
+  .advisory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .advisory-card {
+    min-height: auto;
+  }
+}

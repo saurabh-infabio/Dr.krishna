@@ -1,0 +1,66 @@
+/* Brand philosophy section */
+.brand-philosophy {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(198, 166, 106, 0.13), transparent 35%),
+    var(--color-background);
+}
+
+.brand-quote {
+  margin: 0 auto;
+  max-width: 980px;
+  text-align: center;
+}
+
+.brand-quote .eyebrow::before {
+  display: none;
+}
+
+.brand-quote h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.5rem, 6.5vw, 5.6rem);
+  line-height: 1.03;
+  margin: 1.1rem 0 0;
+}
+
+.brand-quote h2 span {
+  color: var(--color-gold);
+  display: block;
+  margin-top: 0.4rem;
+}
+
+.philosophy-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.philosophy-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  min-height: 13rem;
+  padding: 1.35rem;
+}
+
+.philosophy-card svg {
+  color: var(--color-gold);
+}
+
+.philosophy-card h3 {
+  font-size: clamp(1.2rem, 2vw, 1.48rem);
+  line-height: 1.28;
+  margin: 4rem 0 0;
+}
+
+@media (max-width: 980px) {
+  .philosophy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+  }
+}

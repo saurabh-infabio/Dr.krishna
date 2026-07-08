@@ -1,0 +1,58 @@
+/* Thought leadership section */
+.thought {
+  background: var(--color-white);
+}
+
+.thought-header {
+  max-width: 780px;
+}
+
+.thought-grid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.thought-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+}
+
+.article-placeholder {
+  align-items: flex-end;
+  aspect-ratio: 16 / 10;
+  background:
+    linear-gradient(135deg, rgba(17, 17, 17, 0.92), rgba(17, 17, 17, 0.58)),
+    radial-gradient(circle at 20% 20%, rgba(198, 166, 106, 0.75), transparent 32%);
+  color: rgba(255, 255, 255, 0.88);
+  display: flex;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-weight: 700;
+  padding: 1.2rem;
+}
+
+.thought-card-content {
+  display: grid;
+  gap: 1rem;
+  padding: 1.35rem;
+}
+
+.thought-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.7rem;
+  margin: 0;
+}
+
+.thought-card p {
+  font-size: 0.96rem;
+}
+
+@media (max-width: 900px) {
+  .thought-grid {
+    grid-template-columns: 1fr;
+  }
+}

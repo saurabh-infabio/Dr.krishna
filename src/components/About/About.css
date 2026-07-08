@@ -1,0 +1,37 @@
+/* About section */
+.about {
+  background: var(--color-white);
+}
+
+.about-grid {
+  align-items: center;
+  display: grid;
+  gap: clamp(3rem, 7vw, 6rem);
+  grid-template-columns: minmax(18rem, 0.82fr) minmax(0, 1fr);
+}
+
+.about-image .photo-placeholder {
+  min-height: 40rem;
+}
+
+.about-image{
+  height: 105%;
+  width: 106%;
+  border-radius: var(--radius-medium);
+}
+
+.about-copy {
+  display: grid;
+  gap: 1rem;
+  margin: 1.4rem 0 2rem;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image {
+    max-width: 32rem;
+  }
+}
