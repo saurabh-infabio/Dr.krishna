@@ -17,8 +17,8 @@
 
 .brand-quote h2 {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.5rem, 6.5vw, 5.6rem);
-  line-height: 1.03;
+  font-size: clamp(2.2rem, 6vw, 5.6rem);
+  line-height: 1.05;
   margin: 1.1rem 0 0;
 }
 
@@ -48,19 +48,35 @@
 }
 
 .philosophy-card h3 {
-  font-size: clamp(1.2rem, 2vw, 1.48rem);
-  line-height: 1.28;
-  margin: 4rem 0 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.48rem);
+  line-height: 1.3;
+  margin: 3.5rem 0 0;
 }
 
+/* ─── Tablet ──────────────────────────────────────── */
 @media (max-width: 980px) {
   .philosophy-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* ─── Mobile ──────────────────────────────────────── */
 @media (max-width: 600px) {
   .philosophy-grid {
     grid-template-columns: 1fr;
+  }
+
+  .philosophy-card {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    min-height: auto;
+    padding: 1.15rem;
+  }
+
+  .philosophy-card h3 {
+    margin-top: 0;
+    font-size: 1rem;
   }
 }

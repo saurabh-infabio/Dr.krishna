@@ -1,6 +1,6 @@
 import { CheckCircle2 } from 'lucide-react';
 import './WhyDr.css';
-import whyimgkrishna from '../../assets/heroKrishnaImg.png'
+import whyimgkrishna from '../../assets/heroKrishnaImg.png';
 
 const points = [
   'Deep executive experience across business, HR, leadership, and industrial relations.',
@@ -28,9 +28,9 @@ function WhyDr() {
             ))}
           </ul>
         </div>
-        <div className="why-image reveal fade-left">
+        <div className="why-photo-wrap reveal fade-left">
           <div className="photo-placeholder">
-            <img src={whyimgkrishna} alt="Dr. Krishan Singh" className="why-image" />
+            <img src={whyimgkrishna} alt="Dr. Krishan Singh" className="why-photo" />
           </div>
         </div>
       </div>

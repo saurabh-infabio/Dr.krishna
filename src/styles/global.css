@@ -16,16 +16,20 @@
   --radius-medium: 14px;
   --radius-large: 24px;
   --container: 1180px;
-  --section-space: clamp(5rem, 9vw, 8rem);
+  --section-space: clamp(4rem, 8vw, 8rem);
   --ease-premium: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Prevent horizontal overflow on all viewports */
+  overflow-x: hidden;
 }
 
 body {
@@ -35,6 +39,10 @@ body {
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   text-rendering: geometricPrecision;
   -webkit-font-smoothing: antialiased;
+  /* Prevent horizontal overflow */
+  overflow-x: hidden;
+  /* Better tap behavior on iOS */
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 
 button,
@@ -50,11 +58,12 @@ a {
 img,
 svg {
   display: block;
+  max-width: 100%;
 }
 
 p {
   color: var(--color-grey);
-  font-size: clamp(1rem, 1.7vw, 1.08rem);
+  font-size: clamp(0.97rem, 1.7vw, 1.08rem);
   line-height: 1.85;
   margin: 0;
 }
@@ -90,9 +99,9 @@ p {
 .section-heading {
   color: var(--color-black);
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.35rem, 6vw, 4.9rem);
+  font-size: clamp(2.1rem, 5.5vw, 4.9rem);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.05;
   margin: 1rem 0 0;
 }
 
@@ -115,6 +124,8 @@ p {
   overflow: hidden;
   padding: 0.95rem 1.35rem;
   position: relative;
+  /* Minimum touch target */
+  min-width: 44px;
   transition: transform 500ms var(--ease-premium), border-color 500ms var(--ease-premium), color 500ms var(--ease-premium), box-shadow 500ms var(--ease-premium);
 }
 
@@ -161,11 +172,14 @@ p {
   font-weight: 800;
   gap: 0.45rem;
   position: relative;
+  /* Minimum touch target height */
+  min-height: 2.75rem;
+  align-items: center;
 }
 
 .underline-link::after {
   background: var(--color-gold);
-  bottom: -0.3rem;
+  bottom: 0.3rem;
   content: '';
   height: 1px;
   left: 0;
@@ -183,32 +197,37 @@ p {
 
 .photo-placeholder {
   align-items: center;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 4;
   background:
     radial-gradient(circle at 20% 15%, rgba(198, 166, 106, 0.26), transparent 28%),
     linear-gradient(145deg, #ffffff 0%, #f1eee7 48%, #e4dfd2 100%);
   border: 1px solid rgba(198, 166, 106, 0.24);
-  border-radius: var(--radius-large);
-  box-shadow: var(--shadow-soft);
+  border-radius: calc(var(--radius-large) - 6px);
+  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.06);
   color: rgba(17, 17, 17, 0.48);
-  display: flex;
+  display: grid;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(1.35rem, 3vw, 2rem);
   font-weight: 700;
-  justify-content: center;
+  justify-items: center;
   line-height: 1.2;
-  min-height: 24rem;
+  margin: 0 auto;
+  max-width: min(100%, clamp(15rem, 22vw, 20rem));
+  min-height: 17rem;
   overflow: hidden;
-  padding: 2rem;
+  padding: 0.45rem;
+  place-items: center;
   position: relative;
   text-align: center;
+  width: min(100%, clamp(15rem, 22vw, 20rem));
 }
 
 .photo-placeholder::before {
   border: 1px solid rgba(255, 255, 255, 0.82);
-  border-radius: calc(var(--radius-large) - 8px);
+  border-radius: calc(var(--radius-large) - 12px);
+  box-shadow: inset 0 0 0 1px rgba(198, 166, 106, 0.1);
   content: '';
-  inset: 1rem;
+  inset: 0.35rem;
   position: absolute;
 }
 
@@ -220,6 +239,7 @@ p {
 
 .fade-left {
   animation-name: fadeLeft;
+  bottom: 10%;
 }
 
 .fade-right {
@@ -279,6 +299,7 @@ p {
   }
 }
 
+/* ─── Reduced motion ──────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -290,17 +311,24 @@ p {
   }
 }
 
+/* ─── Global mobile tweaks ────────────────────────── */
 @media (max-width: 720px) {
   .section-shell {
-    width: min(calc(100% - 1.25rem), var(--container));
+    width: min(calc(100% - 1.5rem), var(--container));
   }
 
-  .button {
-    width: 100%;
+  .section-heading {
+    font-size: clamp(1.9rem, 8vw, 3.2rem);
   }
 
   .photo-placeholder {
     border-radius: 18px;
-    min-height: 20rem;
+    min-height: 18rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .section-shell {
+    width: min(calc(100% - 1rem), var(--container));
   }
 }

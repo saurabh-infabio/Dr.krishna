@@ -1,13 +1,14 @@
 import { ArrowRight } from 'lucide-react';
 import './About.css';
-import aboutimgkrishna from '../../assets/aboutKrishna.png'
+import aboutimgkrishna from '../../assets/aboutKrishna.png';
+
 function About() {
   return (
     <section className="about section-padding" id="about" aria-labelledby="about-title">
       <div className="section-shell about-grid">
-        <div className="about-image reveal fade-right">
+        <div className="about-photo-wrap reveal fade-right">
           <div className="photo-placeholder">
-            <img src={aboutimgkrishna} alt="Dr. Krishan Singh" className="about-image" />
+            <img src={aboutimgkrishna} alt="Dr. Krishan Singh" className="about-photo" />
           </div>
         </div>
         <div className="about-content reveal fade-left">

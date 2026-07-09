@@ -21,18 +21,19 @@
   margin: 1.3rem auto 0;
   max-width: 900px;
   overflow: hidden;
-  padding: clamp(2rem, 6vw, 4.5rem);
+  padding: clamp(1.8rem, 6vw, 4.5rem);
   position: relative;
 }
 
 .quote-mark {
   color: rgba(198, 166, 106, 0.16);
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 12rem;
-  left: 2rem;
+  font-size: clamp(6rem, 12vw, 12rem);
+  left: 1rem;
   line-height: 1;
   position: absolute;
-  top: -1.2rem;
+  top: -1rem;
+  pointer-events: none;
 }
 
 .stars {
@@ -44,8 +45,8 @@
 
 .testimonial-card h2 {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2rem, 4.4vw, 3.9rem);
-  line-height: 1.12;
+  font-size: clamp(1.6rem, 4vw, 3.9rem);
+  line-height: 1.15;
   margin: 1.2rem auto;
   max-width: 780px;
   position: relative;
@@ -69,4 +70,15 @@
 .testimonial-card span {
   color: var(--color-grey);
   font-size: 0.9rem;
+}
+
+/* ─── Mobile ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  .testimonial-card {
+    border-radius: var(--radius-medium);
+  }
+
+  .testimonial-card footer {
+    margin-top: 1.5rem;
+  }
 }

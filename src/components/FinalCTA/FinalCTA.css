@@ -5,7 +5,7 @@
     linear-gradient(135deg, #111111 0%, #1b1a17 56%, #2a2418 100%);
   color: var(--color-white);
   overflow: hidden;
-  padding: clamp(5rem, 10vw, 8rem) 0;
+  padding: clamp(4rem, 10vw, 8rem) 0;
   position: relative;
 }
 
@@ -22,8 +22,8 @@
 
 .final-cta h2 {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.7rem, 7vw, 6rem);
-  line-height: 1;
+  font-size: clamp(2.2rem, 6vw, 6rem);
+  line-height: 1.05;
   margin: 1rem auto 1.2rem;
   max-width: 900px;
 }
@@ -37,4 +37,12 @@
 .final-cta .button-primary {
   background: linear-gradient(135deg, #c6a66a 0%, #ffffff 180%);
   color: var(--color-black);
+}
+
+/* ─── Mobile ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  .final-cta .button-primary {
+    width: 100%;
+    justify-content: center;
+  }
 }

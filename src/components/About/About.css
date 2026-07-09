@@ -10,14 +10,17 @@
   grid-template-columns: minmax(18rem, 0.82fr) minmax(0, 1fr);
 }
 
-.about-image .photo-placeholder {
-  min-height: 40rem;
+.about-photo-wrap .photo-placeholder {
+  min-height: 20rem;
 }
 
-.about-image{
-  height: 105%;
-  width: 106%;
+.about-photo {
   border-radius: var(--radius-medium);
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  width: 100%;
 }
 
 .about-copy {
@@ -26,12 +29,29 @@
   margin: 1.4rem 0 2rem;
 }
 
+/* ─── Tablet ──────────────────────────────────────── */
 @media (max-width: 900px) {
   .about-grid {
     grid-template-columns: 1fr;
   }
 
-  .about-image {
-    max-width: 32rem;
+  .about-photo-wrap {
+    max-width: 34rem;
+    width: 100%;
+  }
+
+  .about-photo-wrap .photo-placeholder {
+    min-height: 28rem;
+  }
+}
+
+/* ─── Mobile ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  .about-photo-wrap {
+    max-width: 100%;
+  }
+
+  .about-photo-wrap .photo-placeholder {
+    min-height: 72vw;
   }
 }
